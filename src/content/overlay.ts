@@ -43,7 +43,7 @@ function createRow(original: string, translated: string, opacity: number, isInte
     fontStyle: isInterim ? 'italic' : 'normal',
     userSelect: 'text',
   } as Partial<CSSStyleDeclaration>);
-  transP.textContent = translated;
+  transP.textContent = translated || (isInterim ? '...' : '');
 
   row.appendChild(origP);
   row.appendChild(transP);
@@ -253,6 +253,12 @@ export function getOrCreateOverlay(state: OverlayState): HTMLElement {
 export function setOverlayStatus(text: string, color = '#a78bfa'): void {
   const el = document.getElementById('peony-status');
   if (el) { el.textContent = text; el.style.color = color; }
+}
+
+/** Update original text only — preserves current interim translation to avoid flicker. */
+export function updateInterimOriginal(original: string): void {
+  _interim = { original, translated: _interim?.translated ?? '' };
+  renderContent();
 }
 
 export function updateOverlayText(original: string, translated: string, isFinal = true): void {

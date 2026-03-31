@@ -1,6 +1,6 @@
 import type { TranslateResultMessage, ExtensionSettings, SpeechResultMessage } from '../shared/types';
 import { DEFAULT_SETTINGS } from '../shared/types';
-import { getOrCreateOverlay, updateOverlayText, setOverlayVisible, setOverlayStatus, setOverlaySize, clearOverlayHistory, setFontSize, setMaxSentences } from './overlay';
+import { getOrCreateOverlay, updateOverlayText, updateInterimOriginal, setOverlayVisible, setOverlayStatus, setOverlaySize, clearOverlayHistory, setFontSize, setMaxSentences } from './overlay';
 
 // ─── webkitSpeechRecognition types ────────────────────────────────────────────
 declare class webkitSpeechRecognition extends EventTarget {
@@ -41,6 +41,11 @@ function startRecognition(): void {
       const result = e.results[i];
       const text = result[0].transcript.trim();
       if (!text) continue;
+
+      // Show original text immediately, keeping the last translation to avoid flicker
+      if (!result.isFinal) {
+        updateInterimOriginal(text);
+      }
 
       const msg: SpeechResultMessage = {
         type: 'SPEECH_RESULT',

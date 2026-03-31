@@ -51,7 +51,7 @@ async function handleSpeechResult(msg: SpeechResultMessage, senderTabId: number)
         };
         sendToContent(senderTabId, result);
       } catch (_) { /* ignore interim errors */ }
-    }, 600);
+    }, 300);
     return;
   }
 
