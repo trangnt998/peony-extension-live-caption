@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peony Live Caption</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="logo">🌸</span>
+      <h1>Peony Caption</h1>
+    </header>
+
+    <button id="btn-toggle" class="btn-start">
+      <span class="dot"></span>
+      <span id="btn-label">Bắt đầu dịch</span>
+    </button>
+
+    <p id="status-text" class="status">Sẵn sàng</p>
+
+    <hr />
+
+    <section class="row">
+      <label for="font-size">Cỡ chữ: <span id="font-size-value">16</span>px</label>
+      <input type="range" id="font-size" min="12" max="28" step="1" value="16" />
+    </section>
+
+    <section class="row">
+      <label for="opacity">Nền: <span id="opacity-value">85</span>%</label>
+      <input type="range" id="opacity" min="20" max="100" step="5" value="85" />
+    </section>
+
+    <section class="row">
+      <label for="overlay-width">Rộng: <span id="overlay-width-value">480</span>px</label>
+      <input type="range" id="overlay-width" min="200" max="900" step="20" value="480" />
+    </section>
+
+    <section class="row">
+      <label for="overlay-height">Cao: <span id="overlay-height-value">Auto</span></label>
+      <input type="range" id="overlay-height" min="0" max="400" step="10" value="0" />
+    </section>
+
+    <section class="row">
+      <label for="max-sentences">Số câu hiện: <span id="max-sentences-value">5</span></label>
+      <input type="range" id="max-sentences" min="3" max="10" step="1" value="5" />
+    </section>
+
+    <footer>
+      <small>Hoạt động trên mọi tab trình duyệt</small>
+    </footer>
+  </div>
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>
