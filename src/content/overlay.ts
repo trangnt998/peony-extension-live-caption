@@ -11,6 +11,8 @@ export interface OverlayState {
 
 // ─── Module-level state ───────────────────────────────────────────────────────
 let _contentEl: HTMLElement | null = null;
+let _jumpBtn: HTMLElement | null = null;
+let _userScrolled = false;
 let _fontSize = 16;
 let _maxSentences = 5;
 let _history: { original: string; translated: string }[] = [];
@@ -67,7 +69,9 @@ function renderContent(): void {
     _contentEl.appendChild(createRow(_interim.original, _interim.translated, 0.6, true));
   }
 
-  _contentEl.scrollTop = _contentEl.scrollHeight;
+  if (!_userScrolled) {
+    _contentEl.scrollTop = _contentEl.scrollHeight;
+  }
 }
 
 // ─── Overlay creation ─────────────────────────────────────────────────────────
@@ -127,6 +131,45 @@ function createOverlay(state: OverlayState): HTMLElement {
   } as Partial<CSSStyleDeclaration>);
   _contentEl = contentEl;
 
+  // Detect user scroll — pause auto-scroll when user scrolls up
+  contentEl.addEventListener('scroll', () => {
+    const atBottom = contentEl.scrollHeight - contentEl.scrollTop - contentEl.clientHeight < 30;
+    _userScrolled = !atBottom;
+    if (_jumpBtn) _jumpBtn.style.display = _userScrolled ? 'flex' : 'none';
+  });
+
+  // "Jump to bottom" button
+  const jumpBtn = document.createElement('button');
+  jumpBtn.id = 'peony-jump-bottom';
+  Object.assign(jumpBtn.style, {
+    position: 'absolute',
+    bottom: '24px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    display: 'none',
+    alignItems: 'center',
+    gap: '4px',
+    background: 'rgba(124,58,237,0.9)',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '16px',
+    padding: '4px 12px',
+    fontSize: '11px',
+    fontWeight: '600',
+    cursor: 'pointer',
+    zIndex: '1',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
+  } as Partial<CSSStyleDeclaration>);
+  jumpBtn.textContent = '↓ Về cuối';
+  jumpBtn.addEventListener('mousedown', (e) => e.stopPropagation());
+  jumpBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    _userScrolled = false;
+    jumpBtn.style.display = 'none';
+    if (_contentEl) _contentEl.scrollTop = _contentEl.scrollHeight;
+  });
+  _jumpBtn = jumpBtn;
+
   // Close button (top-right corner)
   const closeBtn = document.createElement('button');
   closeBtn.id = 'peony-close';
@@ -169,6 +212,7 @@ function createOverlay(state: OverlayState): HTMLElement {
   el.appendChild(resizeHandle);
   el.appendChild(statusEl);
   el.appendChild(contentEl);
+  el.appendChild(jumpBtn);
 
   // ─── Resize logic ──────────────────────────────────────────────────────────
   let isResizing = false;
