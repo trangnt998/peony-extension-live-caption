@@ -43,6 +43,7 @@ function liveUpdateOverlay(data: object): void {
 async function init(): Promise<void> {
   const raw = await chrome.storage.local.get(null);
   const settings: ExtensionSettings = {
+    captureMode: raw['captureMode'] ?? DEFAULT_SETTINGS.captureMode,
     captionEnabled: raw['captionEnabled'] ?? DEFAULT_SETTINGS.captionEnabled,
     overlayOpacity: raw['overlayOpacity'] ?? DEFAULT_SETTINGS.overlayOpacity,
     fontSize: raw['fontSize'] ?? DEFAULT_SETTINGS.fontSize,
@@ -54,6 +55,9 @@ async function init(): Promise<void> {
 
   activeTabId = raw['activeTabId'] ?? null;
   setUI(raw['isCapturing'] ?? false);
+
+  const captureModeEl = document.getElementById('capture-mode') as HTMLSelectElement;
+  captureModeEl.value = settings.captureMode;
 
   // ─── Populate sliders ──────────────────────────────────────────────────────
   const fontSizeEl = document.getElementById('font-size') as HTMLInputElement;
@@ -108,6 +112,11 @@ async function init(): Promise<void> {
         setUI(true);
       });
     }
+  });
+
+  captureModeEl.addEventListener('change', () => {
+    const val = captureModeEl.value;
+    chrome.storage.local.set({ captureMode: val });
   });
 
   fontSizeEl.addEventListener('input', () => {

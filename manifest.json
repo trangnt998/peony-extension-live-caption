@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Peony Live Caption",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Live caption & dịch real-time từ bất kỳ tab nào (EN → VI)",
   "permissions": [
     "storage",

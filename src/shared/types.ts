@@ -43,6 +43,7 @@ export type ExtensionMessage =
 // ─── Storage schema ───────────────────────────────────────────────────────────
 
 export interface ExtensionSettings {
+  captureMode: 'auto' | 'mic' | 'meet_cc';
   captionEnabled: boolean;
   overlayOpacity: number;
   fontSize: number;
@@ -53,6 +54,7 @@ export interface ExtensionSettings {
 }
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
+  captureMode: 'auto',
   captionEnabled: true,
   overlayOpacity: 0.85,
   fontSize: 16,
